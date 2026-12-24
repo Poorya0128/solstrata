@@ -1,0 +1,6 @@
+[
+  { "name": "1-horizon-voyage.jpg", "query": "?shot=cover&seed=1" },
+  { "name": "2-world-atlas-route.jpg", "query": "?shot=atlas&seed=1" },
+  { "name": "3-onfoot-landmark-task.jpg", "query": "?shot=onfoot&seed=1" },
+  { "name": "4-thermal-glide-twilight.jpg", "query": "?shot=glide&seed=1" }
+]
