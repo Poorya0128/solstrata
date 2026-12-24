@@ -3,7 +3,7 @@
 // real 1280x800 browser renders live in screenshots/, and buildDossier below packages their source
 // outline and images into dossier.json without modifying the vendored make.fun library. Run it
 // locally with Node 22 via `MAKEFUN_OUTPUT_DIR=out node main.ts` or play it with `node serve.ts`.
-// The original Solstrata world, traversal, atlas, audio, and HUD code was authored in this session.
+// The Solstrata world, traversal, atlas, audio, and HUD code was authored in this session.
 
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
