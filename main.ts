@@ -1,7 +1,7 @@
 // SOLSTRATA: The World-Sundial of the Cloud Mesas. This entrypoint hands in an offline Three.js
 // open-world expedition across nine terracotta sky-mesas: the static game lives in game/, the four
 // real 1280x800 browser renders live in screenshots/, and buildDossier below packages their source
-// outline and images into dossier.json without modifying the vendored make.fun library. Run it
+// outline and images into dossier.json without modifying the vendored make.fun library. Run
 // locally with Node 22 via `MAKEFUN_OUTPUT_DIR=out node main.ts` or play it with `node serve.ts`.
 // The Solstrata world, traversal, atlas, audio, and HUD code was authored in this session.
 
