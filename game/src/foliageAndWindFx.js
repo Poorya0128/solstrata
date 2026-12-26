@@ -1,5 +1,161 @@
-function t(t,e){for(let n=22;n--;){const n=t()*V,o=.93*t()**.5,s=e.x+j(n)*o*e.rx,r=e.z+_(n)*o*e.rz,i=p(s,r);if(!(i<8||m(s,r,1).y<.78||f(s,r)||q(s-e.x,r-e.z)<ot[a.indexOf(e)]||q(s-e.pier.x,r-e.pier.z)<15||(e.pads||[]).some(t=>q(s-t.x,r-t.z)<t.r+16)))return{x:s,y:i,z:r}}}function e(e,n,o,s){for(let r=0,i=0;i<n&&r++<45*n;){const n=t(e,o());n&&s(n,i++)}}function n(t,e,n,o,s=!0){const r=new x(e,n,o);return r.castShadow=s,r.receiveShadow=!0,r.frustumCulled=!1,r.userData.f=o,t.add(r),r}function o(t,e,n,o,s,r,i,a,c){X.position.set(n.x,n.y+o,n.z),X.rotation.y=a,X.scale.set(s,r,i),X.updateMatrix(),t.setMatrixAt(e,X.matrix),c&&t.setColorAt(e,Z.set(c))}function s(t,e,n,o,s,r,i,a,c,l=0){const d=new y(e,n);return d.position.set(o,s,r),d.scale.set(i,a,c),d.rotation.x=l,t.add(d),d}function r(t,e){const n=t.ambient,o=mt[e]||mt.motes,s=o[2];n.k=e,n.m.size=o[0],n.m.opacity=o[1];for(let t=0;t<90;t++)Z.set(s[t%s.length]).toArray(n.c,3*t);n.g.attributes.color.needsUpdate=!0}import*as i from"three";import{MESA_REGIONS as a,MONUMENT_SITES as c,JETSTREAM_ROUTES as l,THERMAL_COLUMNS as d,sampleTerrainHeight as p,sampleTerrainNormal as m,isOnRampRoad as f,createSeededStream as u}from"./worldTopology.js";const{Group:w,Mesh:y,InstancedMesh:x,BufferGeometry:h,DodecahedronGeometry:g,TorusGeometry:b,TubeGeometry:M,CatmullRomCurve3:z,BufferAttribute:A,Float32BufferAttribute:S,Object3D:v,Color:C,Vector3:F,MeshStandardMaterial:T,MeshBasicMaterial:O,Sprite:R,SpriteMaterial:k,Points:G,PointsMaterial:D,DoubleSide:U,ConeGeometry:I,CylinderGeometry:P,SphereGeometry:E,IcosahedronGeometry:N,PlaneGeometry:W}=i,B=Math.PI,V=2*B,_=Math.sin,j=Math.cos,q=Math.hypot,H=Math.min,L=Math.max,Y=F,J=new Y(0,1,0),X=new v,Z=new C,K=new Y,Q=new Y,$=(t,e,n={})=>new T({color:t,roughness:e,flatShading:!0,...n}),tt=(t,e,n={})=>new O({color:t,transparent:!0,opacity:e,depthWrite:!1,toneMapped:!1,...n}),et="position",nt="catmullrom",ot=[80,58,64,58,54,48,52,54,54,60],st=new h;st.setAttribute(et,new S([0,0,-1.8,0,0,1.5,2.3,.08,-1.65,4.95,.28,-.55,4.2,.2,1,2.1,.05,1.4],3)),st.setIndex([0,2,1,2,5,1,2,3,5,3,4,5]),st.computeVertexNormals();const rt=new N(1,0),it=new E(1,10,6),at=new I(1,1,6),ct=new P(.2,.36,1,6),lt=new I(1,2.2,4),dt=new I(1.7,4.4,4),pt=new b(1,.022,6,32),mt={motes:[1.25,.85,[16773296,16769658,16775126],.45,.6,.2],petals:[1.5,.95,[16758726,16766685,16752564,16773340],3.2,-1.7,1.8],mist:[3.2,.42,[15136511,15790847,16774886],1.6,.35,1.1],gale:[1,.9,[16773836,16769146,15135231],19,-.2,7.5]},ft=(t,e)=>((t+e)%(2*e)+2*e)%(2*e)-e;
-export function buildFoliageAndWindFx(t, i) {const m=new w;m.name="foliage-fx",t.add(m);const b=u(20261224),S={group:m,dense:!0,rnd:b},v=()=>a[Math.floor(b()*a.length)],C=$(7031350,.92),F=$("#FFF",.9),T=n(m,ct,C,700),O=n(m,at,F,560),I=n(m,at,F,560),E=n(m,ct,C,500),N=n(m,rt,F,500),q=n(m,rt,F,260,!1),ot=[3038021,3631181,4224339,2773312,4881493],mt=[16168900,16371154,16771546,15967928,16572626],ft=[10587260,12034443,9273720,12824215];e(b,560,v,(t,e)=>{const n=.72+.78*b(),s=b()*V;o(T,e,t,-.6*n,n,6.8*n,n,s),o(O,e,t,3.4*n,1.9*n,4.2*n,1.9*n,s,ot[e%5]),o(I,e,t,5.65*n,1.28*n,3.1*n,1.28*n,s,ot[(2*e+2)%5])}),e(b,500,()=>b()<.46?a[1]:v(),(t,e)=>{const n=.74+.66*b(),s=b()*V;o(E,e,t,-.9*n,.9*n,6.2*n,.9*n,s),o(N,e,t,3.25*n,2.3*n,1.6*n,2.3*n,s,mt[e%5])}),e(b,260,v,(t,e)=>{const n=.55+1.85*b(),s=.42+1.35*b(),r=.55+1.85*b();o(q,e,t,.28*s,n,s,r,b()*V,ft[e%4])}),S.flora=[T,O,I,E,N,q];const ut=$(16110202,.46,{emissive:10246674,emissiveIntensity:.5,side:U}),wt=$(15632914,.38,{emissive:12603908,emissiveIntensity:.72,metalness:.12,side:U});S.mantas=[[122,23,238,-.28,.4,1.4,.18],[224,44,330,-.55,1.3,2.4,.14],[-318,60,172,1.02,2.5,2.8,.12],[452,68,-138,1.75,3.4,3,.13]].map((t,e)=>((t,e,n,o,r)=>{const i=new w;i.name="sky-manta"+(r?"-"+r:""),i.position.fromArray(o),i.rotation.order="YXZ",i.rotation.y=-o[3],i.scale.setScalar(1.5),s(i,it,e,0,0,0,1.1,.46,2.8),s(i,it,n,0,.24,.1,.52,.26,2.25),s(i,at,e,0,0,-3.3,.6,1.7,.6,-B/2),s(i,at,e,0,0,4.7,.14,5,.14,B/2);const a=[.55,-.55].map(t=>{const e=new w,o=new y(st,n);return e.position.set(t,0,.15),o.scale.x=t>0?1:-1,e.add(o),i.add(e),e});return t.add(i),{g:i,pl:a[0],pr:a[1],d:o}})(m,ut,wt,t,e));const yt=tt(16767078,.92);S.streams=l.map((t,e)=>{const n=new z(t.points.map(([t,e])=>new Y(t,L(6.5,p(t,e)+5.5),e)),!1,nt,.45),o=tt(16762442,.72,{side:U}),s=new y(new M(n,32,1.15,5,!1),o);s.renderOrder=2,m.add(s);const r=new x(lt,yt,12);for(let t=0;t<12;t++){const e=(t+.5)/12;n.getPointAt(e,K),n.getTangentAt(e,Q).normalize(),X.position.set(K.x,K.y+1.25,K.z),X.quaternion.setFromUnitVectors(J,Q),X.scale.set(.68,1.05,.68),X.updateMatrix(),r.setMatrixAt(t,X.matrix)}return m.add(r),{m:o,p:1.3*e}});const xt=[.07,.17,.1].map(t=>tt(10351359,t,{side:U,fog:!0}));S.vortices=d.map((t,e)=>{const n=new w;n.position.set(t.x,0,t.z),m.add(n);const o=L(64,t.topY-8),s=[];for(let r=0;r<7;r++){const i=(r+.5)/7,a=new y(pt,xt[H(2,Math.floor(3*i))]);a.rotation.x=B/2,a.renderOrder=2,n.add(a),s.push({m:a,y:i*o,p:.85*r+e,r:t.radius*(.68+.36*_(i*B))})}return{id:t.id,g:n,r:s,s:o,b:0,p:e}});const ht=new Float32Array(294),gt=[];for(let t=0;t<48;t++){const e=2*t;gt.push(e,e+2,e+1,e+1,e+2,e+3)}const bt=new h;bt.setAttribute(et,new A(ht,3)),bt.setIndex(gt),bt.setDrawRange(0,0);const Mt=tt(16748038,.96,{side:U}),zt=new y(bt,Mt);zt.frustumCulled=!1,zt.visible=!1,zt.renderOrder=3,m.add(zt);const At=tt(16765503,1),St=Array.from({length:10},()=>{const t=new y(dt,At);return t.visible=!1,t.frustumCulled=!1,t.renderOrder=3,m.add(t),t});S.ribbon={m:zt,g:bt,p:ht,t:Mt,c:St,h:At,x:48,k:""};const vt=[],Ct=[];for(const t of a)for(const e of[.84,.99])for(let n=0;n<48;n++){const o=n/48*V,s=e*j(o),r=e*_(o),i=t.x+t.rx*s*t.cos-t.rz*r*t.sin,a=t.z+t.rx*s*t.sin+t.rz*r*t.cos,c=p(i,a);c<8||f(i,a)<.35||(n%7==2?vt.push([i,c,a]):n%7==5&&Ct.push([i,c,a,t.pier.yaw]))}for(const t of c){const e=.8+.011*t.x,n=21,o=t.x+_(e)*n,s=t.z+j(e)*n,r=p(o,s);r>6&&(vt.push([o,r,s]),Ct.push([o+1.5*_(e+1),p(o+1.5,s+.8),s+1.5*j(e+1),e]))}const Ft=n(m,new g(1,0),$(11115400,.92),3*vt.length,!1),Tt=[[.74,.52],[.52,.4],[.34,.28]];let Ot=0;for(const t of vt){const e={x:t[0],y:t[1],z:t[2]};for(let n=0;n<3;n++)o(Ft,Ot++,e,.16+.38*n,Tt[n][0],Tt[n][1],Tt[n][0],1.7*n+t[0],1===n?11772813:void 0)}const Rt=n(m,new P(.055,.085,3.15,5),$(4863012,.9),Ct.length,!1),kt=n(m,new W(1.05,.58).translate(.525,0,0),$(16777215,.76,{side:U}),Ct.length,!1),Gt=Ct.map((t,e)=>(o(Rt,e,{x:t[0],y:t[1],z:t[2]},1.55,1,1,1,t[3]),kt.setColorAt(e,Z.set(1&e?16767078:13191734)),[t[0],t[1]+2.92,t[2],t[3],1.3*e]));kt.instanceColor&&(kt.instanceColor.needsUpdate=!0),S.flora.push(Ft,Rt,kt),S.pennants={m:kt,d:Gt};const Dt=Array.from({length:40},()=>{const t=new k({map:i.softMistSprite,color:16776694,transparent:!0,opacity:0,depthWrite:!1,fog:!1,toneMapped:!1}),e=new R(t);return e.visible=!1,e.renderOrder=5,m.add(e),{s:e,m:t,l:0,M:1,x:0,y:0,z:0,a:1,b:4}});S.wakes={list:Dt,timer:0,n:0,c:0};const Ut=new Float32Array(270),It=new Float32Array(270),Pt=Array.from({length:90},()=>({a:80*(b()-.5),b:44*(b()-.5),c:80*(b()-.5),p:b()*V,s:.55+.9*b()})),Et=new h;Et.setAttribute(et,new A(Ut,3)),Et.setAttribute("color",new A(It,3));const Nt=new G(Et,new D({size:1.25,map:i.softMistSprite,vertexColors:!0,transparent:!0,opacity:.85,depthWrite:!1}));return Nt.frustumCulled=!1,Nt.renderOrder=4,m.add(Nt),S.ambient={p:Nt,g:Et,m:Nt.material,d:Ut,c:It,z:Pt,k:"",n:90},r(S,"motes"),S}
-export function updateRouteRibbon3D(t, e) {const n=t&&t.ribbon;if(!n)return;const o=(Array.isArray(e)?e:[]).map(t=>Array.isArray(t)?[+t[0],+t[1]]:[+t?.x,+t?.z]).filter(t=>isFinite(t[0])&&isFinite(t[1])),s=o.length>1?""+o.flat().map(Math.round):"";if(s===n.k)return;if(n.k=s,o.length<2){n.m.visible=!1;for(const t of n.c)t.visible=!1;return}const r=new z(o.map(t=>new Y(t[0],0,t[1])),!1,nt,.35),i=H(n.x,L(12,2*(o.length-1))),a=new Float32Array(i+1);for(let t=0;t<=i;t++)r.getPointAt(t/i,K),a[t]=L(7.5,p(K.x,K.z)+3.4);const c=L(2,.22*i|0),l=t=>{let e=a[t];for(let n=L(0,t-c);n<=H(i,t+c);n++)e=L(e,a[n]);return.5*(e+a[t])},d=n.p;for(let t=0;t<=i;t++){const e=t/i;r.getPointAt(e,K),r.getTangentAt(e,Q);const n=q(Q.x,Q.z)||1,o=-Q.z/n,s=Q.x/n,a=t<2||t>i-2?.6:1.7,c=l(t),p=6*t;d[p]=K.x+o*a,d[p+1]=c,d[p+2]=K.z+s*a,d[p+3]=K.x-o*a,d[p+4]=c,d[p+5]=K.z-s*a}n.g.attributes.position.needsUpdate=!0,n.g.setDrawRange(0,6*i),n.m.visible=!0;for(let t=0;t<n.c.length;t++){const e=n.c[t],o=.08+.84*(t+.5)/n.c.length,s=Math.round(o*i);r.getPointAt(o,K),r.getTangentAt(o,Q).normalize(),e.position.set(K.x,l(s)+1.5,K.z),e.quaternion.setFromUnitVectors(J,Q),e.scale.set(1.28,1.95,.86),e.visible=!0}}
-export function setWeatherDensity(t, e) {if(t){t.dense=!1!==e;for(const e of t.flora)e.count=e.userData.f*(t.dense?1:.55)|0;t.ambient.n=t.dense?90:48,t.ambient.g.setDrawRange(0,t.ambient.n)}}
-export function updateWindAndParticles(t, e, n, o, s, i, a) {if(!t)return;const c=H(.06,L(0,+e||0)),l=+n||0;for(const e of t.mantas){const[t,n,o,s,r,i,a]=e.d,c=.34*_(1.55*l+r);e.g.position.set(t+4.5*_(l*a+r),n+_(.72*l+r)*i,o+3.5*j(l*a*.8+r)),e.g.rotation.set(.07*_(.62*l+r),-s+.18*_(.21*l+r),.1*_(.9*l+r)),e.pl.rotation.z=e.pr.rotation.z=.1+c}for(const e of t.streams)e.m.opacity=.57+.07*_(1.4*l+e.p);const d=a?.id||a||"";for(const e of t.vortices){e.b+=(+(d===e.id)-e.b)*H(1,4.5*c);for(const t of e.r){t.m.position.y=8+(t.y+l*(8+5*e.b))%e.s;const n=(t.m.position.y-8)/e.s,o=H(1,5*n,4*(1-n)),s=.38*t.r*(1+.06*_(2.4*l+t.p))*(.6+.4*o);t.m.scale.set(s,s,1)}e.g.rotation.y=l*(.07+.05*e.b)+e.p}const p=t.ribbon;p.t.opacity=.9+.06*_(3.6*l),p.h.opacity=.96+.04*_(4.2*l+1);const m=t.wakes;if(m){const{mode:e,yaw:n=0,speed:s=0,x:r=0,y:i,z:a=0}=o||{},d=Math.abs(+s||0);if("skiff"===(e||"skiff")&&d>2.5&&(m.timer-=c)<=0){m.timer=.032;const e=_(n),o=j(n),s=(+i||.55)+.35,c=t.rnd,p=m.c++%2==0;for(let t=-1;t<=1;t+=2){const n=m.list[m.n];m.n=(m.n+1)%m.list.length;const i=c(),f=c(),u=c(),w=c(),y=t*((p?2.3:2.9)+.9*i),x=p?-4.7-.35*f:1.35+1.45*f,h=p?1.1+1.2*f:.11*d+1.25+.9*f,g=t*((p?2.3:.5)+.7*w);n.s.position.set(r+o*y-e*x,s+(p?1.7:1.15)*u,a+e*y+o*x),n.s.visible=!0,n.m.color.set(m.c%2?13103338:16775400),n.x=o*g-e*h+.45*_(3*l+6*i),n.y=(p?2.1:1.55)+1.1*i,n.z=e*g+o*h,n.l=n.M=1.85+.8*u,n.a=2.1+.95*i,n.b=5.8+2.4*w}}for(const t of m.list){if(t.l<=0)continue;if((t.l-=c)<=0){t.s.visible=!1,t.m.opacity=0;continue}const e=1-t.l/t.M,n=t.a+(t.b-t.a)*e;t.s.position.x+=t.x*c,t.s.position.y+=t.y*c,t.s.position.z+=t.z*c,t.s.scale.set(n,1.2*n,1),t.m.opacity=.88*(1-e)**1.15}}const f=t.pennants;if(f){for(let t=0;t<f.d.length&&t<f.m.count;t++){const e=f.d[t];X.position.set(e[0],e[1],e[2]),X.rotation.set(0,-e[3]+.24*_(2.4*l+e[4]),.12*_(3.4*l+e[4])),X.scale.set(1.2+.1*_(4.2*l+e[4]),1.1,1),X.updateMatrix(),f.m.setMatrixAt(t,X.matrix)}f.m.instanceMatrix.needsUpdate=!0}const u=t.ambient,w=i||"clear";w!==u.k&&r(t,w);const{x:y=0,y:x=14,z:h=0}=s||o||{},[,,,g,b,M]=mt[w]||mt.motes,z=u.n,A=u.d,S=u.z;for(let t=0;t<z;t++){const e=S[t],n=e.p+l*e.s;A[3*t]=y+ft(e.a+g*l+2.5*_(n),42),A[3*t+1]=x+ft(e.b+b*l+2*j(.7*n),26),A[3*t+2]=h+ft(e.c+M*l+2.5*j(1.1*n),42)}u.g.attributes.position.needsUpdate=!0}
+import*as i from"three";import{createMeshKit as kit}from"./proceduralTextures.js";
+import{MESA_REGIONS as a,JETSTREAM_ROUTES as l,
+THERMAL_COLUMNS as d,sampleTerrainHeight as p,sampleTerrainNormal as m,
+isOnRampRoad as f,createSeededStream as u}from"./worldTopology.js";
+let{Mesh:y,InstancedMesh:x,BufferGeometry:h,CatmullRomCurve3:z,
+BufferAttribute:A,Float32BufferAttribute:S,DoubleSide:U}=i,
+{grp:w,matStd:MS,matBasic:tt,box,cyl:k,cone:D,sph,tor}=kit();
+function t(t,e){for(let n=22;n--;){let n=t()*V,o=.84*t()**.5,
+s=e.x+j(n)*o*e.rx,r=e.z+_(n)*o*e.rz,i=p(s,r);if(i<e.topY-2.2||m(s,r,1.2).y<.9||
+f(s,r)>=.08||q(s-e.x,r-e.z)<ot[a.indexOf(e)]||q(s-e.pier.x,r-e.pier.z)<15||
+(e.pads||[]).some(t=>q(s-t.x,r-t.z)<t.r+16))continue;let c=6.875,
+u=s-(s+1100)%c,v=r-(r+1200)%c,h=[p(u,v),p(u+c,v),p(u,v+c),p(u+c,v+c)];
+if(L(...h)-i<1.2&&i-H(...h)<1.2)return{x:s,y:i,z:r}}}
+function e(e,n,o,s,i=0){for(let r=0;i<n&&r++<45*n;){let n=t(e,o());n&&s(n,i++)}return i}
+function n(t,e,n,o,s=!0){let r=new x(e,n,o);return r.castShadow=s,
+r.receiveShadow=!0,r.frustumCulled=!1,r.userData.f=o,t.add(r),r}
+function o(t,e,n,o,s,r,i,a,c,l=0,h=0){P(X).set(n.x,n.y+o,n.z),
+R(X).set(l,a,h),W(X).set(s,r,i),Um(X,t,e),c&&t.setColorAt(e,Z.set(c))}
+function s(t,e,n,o,s,r,i=1,a=1,c=1,l=0){let d=new y(e,n);return P(d).set(o,s,r),
+W(d).set(i,a,c),R(d).x=l,t.add(d),d}
+let M=Math,B=M.PI,V=2*B,_=M.sin,j=M.cos,q=M.hypot,H=M.min,L=M.max,
+Y=i.Vector3,J=new Y(0,1,0),X=w(),Z=new i.Color,K=new Y,Q=new Y,
+$=(t,e,n={})=>MS(t,e,{flatShading:!0,...n}),
+P=o=>o.position,R=o=>o.rotation,W=o=>o.scale,G=o=>(o.needsUpdate=!0),
+Tg=(c,u)=>(c.getPointAt(u,K),c.getTangentAt(u,Q).normalize()),
+Um=(m,g,i)=>(m.updateMatrix(),g.setMatrixAt(i,m.matrix)),FA=Float32Array,
+RO=(o,v)=>(o.renderOrder=v),
+et="position",nt="catmullrom",ot=[80,58,64,58,54,48,52,54,54,60],st=new h;
+st.setAttribute(et,new S([0,0,-1.8,0,0,1.5,2.3,.08,-1.65,4.95,.28,-.55,4.2,.2,
+1,2.1,.05,1.4],3)),st.setIndex([0,2,1,2,5,1,2,3,5,3,4,5]),
+st.computeVertexNormals();
+let rt=new i.IcosahedronGeometry(1,0),it=sph(1,10),at=D(1,1,6),
+ct=k(.2,.36,1,6),pt=tor(1,.055,28);
+export function buildFoliageAndWindFx(t,Gi){let m=w();m.name="foliage-fx",
+t.add(m);let b=u(20261224),S={group:m,dense:!0,rnd:b},
+v=()=>a[M.floor(b()*a.length)],C=$(7031350,.92),F=$("#FFF",.9),
+T=n(m,ct,C,560),O=n(m,at,F,560),I=n(m,at,F,560),E=n(m,ct,C,500),
+N=n(m,rt,F,500),q=n(m,rt,F,260,!1),ot=[3825211,4811586,5929032,3232312,6716747],
+mt=[15774376,16173244,16441300,15244948],
+ft=[10587260,12034443,9273720,12824215];
+C=e(b,560,v,(t,e)=>{let n=.72+.78*b(),a=b()*V,rz=.04+.07*b(),rx=-.05+.1*b(),
+u=.78+.47*b(),w=.78+.47*b();
+o(T,e,t,-.6*n,n,6.8*n,n,a,0,rx,rz),
+o(O,e,t,3.4*n,1.9*n*u,4.2*n,1.9*n*w,a,ot[e%5],rx,rz),
+o(I,e,t,5.65*n,1.28*n*w,3.1*n,1.28*n*u,a,ot[(2*e+2)%5],rx,rz)});
+F=e(b,500,()=>b()<.46?a[1]:v(),(t,e)=>{let n=.74+.66*b(),s=b()*V;
+o(E,e,t,-.9*n,.9*n,6.2*n,.9*n,s),
+o(N,e,t,3.25*n,2.3*n*1.25,2.3*n*.72,2.3*n*1.05,s,mt[e%4])});
+ot=e(b,260,v,(t,e)=>{let n=.55+1.85*b(),s=.42+1.35*b(),r=.55+1.85*b();
+o(q,e,t,.28*s,n,s,r,b()*V,ft[e%4])});
+S.flora=[T,O,I,E,N,q];
+for(let t of S.flora)t.count=t.userData.f=t===q?ot:t===E||t===N?F:C;
+let ut=$(16110202,.46,{emissive:10246674,emissiveIntensity:.5,side:U}),
+wt=$(15632914,.38,{emissive:12603908,emissiveIntensity:.72,metalness:.12,side:U});
+S.ma=[[122,23,238,-.28,.4,1.4,.18],[224,44,330,-.55,1.3,2.4,.14],
+[-318,60,172,1.02,2.5,2.8,.12],[452,68,-138,1.75,3.4,3,.13]].map((t,e)=>((t,e,n,o,r)=>{
+let i=w();i.name="sky-manta"+(r?"-"+r:""),P(i).fromArray(o),
+R(i).order="YXZ",R(i).y=-o[3],W(i).setScalar(1.5),
+s(i,it,e,0,0,0,1.1,.46,2.8),s(i,it,n,0,.24,.1,.52,.26,2.25),
+s(i,at,e,0,0,-3.3,.6,1.7,.6,-B/2),s(i,at,e,0,0,4.7,.14,5,.14,B/2);
+let a=[.55,-.55].map(t=>{let e=w(),o=new y(st,n);return P(e).set(t,0,.15),
+W(o).x=t>0?1:-1,e.add(o),i.add(e),e});return t.add(i),
+{g:i,l:a[0],r:a[1],d:o}})(m,ut,wt,t,e));
+let sw=$(6837544,.86),sm=$(3486228,.9),ss=$(16050127,.82),
+slamp=tt(16775650,1),sb=box(2.2,.7,6.2),sc=D(2.6,5.4,3)
+S.skiffs=[0,1,2].map((e,r)=>{
+let c=new z(l[e].points.map(([x,z])=>new Y(x,.65,z)),!1,nt,.45),g=w()
+g.name="trade-skiff-"+r,m.add(g)
+for(let x of[-1.45,1.45])s(g,sb,sw,x,0,0)
+s(g,k(.16,.22,7.4,6),sm,0,3.7,0)
+let a=s(g,sc,ss,0,5.2,0);W(a).z=.3;R(a).y=.35
+s(g,sph(.28,8),slamp,0,1.45,3);return{g,c,o:[.12,.58,.35][r]}})
+let craneGeo=new h,cp=new FA([0,0,.7,-3.8,.5,-.4,-.25,0,-.5,
+-3.8,.5,-.4,-5.6,1.1,-1.2,-.25,0,-.5,0,0,.7,.25,0,-.5,3.8,.5,-.4,
+3.8,.5,-.4,.25,0,-.5,5.6,1.1,-1.2])
+craneGeo.setAttribute(et,new A(cp,3));craneGeo.computeVertexNormals()
+S.cranes={m:n(m,craneGeo,$(5598067,.92,{side:U}),10,!1),n:10}
+S.streams=l.map((t,e)=>{let n=new z(t.points.map(([t,e])=>new Y(t,
+L(3.2,p(t,e)+3.2),e)),!1,nt,.45),o=tt(16769154,.22,{side:U,
+blending:i.AdditiveBlending});o.forceSinglePass=!0;
+let s=new y(new i.TubeGeometry(n,32,.62,5,!1),o);RO(s,2),m.add(s);
+return{m:o,p:1.3*e,c:n}});
+let xt=tt(11072255,.32,{side:U,fog:!0});xt.forceSinglePass=!0;
+let vm=n(m,pt,xt,d.length*7,!1),vi=0;
+S.vortices=d.map((t,e)=>{let o=L(64,t.topY-8),s=[];for(let r=0;r<7;r++){
+let i=(r+.5)/7;
+s.push({i:vi++,y:i*o,p:.85*r+e,r:t.radius*(.68+.36*_(i*B))})}
+return{k:t.id,r:s,s:o,b:0,p:e,x:t.x,z:t.z,vm}});
+let ht=new FA(294),gt=[];for(let t=0;t<48;t++){
+let e=2*t;gt.push(e,e+2,e+1,e+1,e+2,e+3)}
+let bt=new h;bt.setAttribute(et,new A(ht,3)),bt.setIndex(gt),
+bt.setDrawRange(0,0);let Mt=tt(16106577,.56,{side:U});Mt.forceSinglePass=!0;
+let zt=new y(bt,Mt);zt.frustumCulled=!1,zt.visible=!1,RO(zt,3),m.add(zt);
+S.ri={m:zt,g:bt,p:ht,t:Mt,x:48,k:""};
+let wg=new h,wp=new FA(116*3),wc=new FA(116*4),wi=[];
+for(let t=0;t<28;t++)for(let e=0;e<2;e++){let b=e*58+2*t;
+wi.push(b,b+2,b+1,b+1,b+2,b+3)}
+for(let e=0;e<2;e++)for(let t=0;t<29;t++)for(let r=0;r<2;r++){
+let k=(e*58+2*t+r)*4;wc[k]=wc[k+1]=wc[k+2]=1,
+wc[k+3]=.9*(1-t/28)**.6}
+wg.setAttribute(et,new A(wp,3)),wg.setAttribute("color",new A(wc,4));
+wg.setIndex(wi);
+let wm=new i.MeshBasicMaterial({color:16777215,transparent:!0,depthWrite:!1,
+side:U,vertexColors:!0,fog:!1});wm.forceSinglePass=!0;
+let wM=new y(wg,wm);wM.frustumCulled=!1,wM.visible=!1,RO(wM,5),m.add(wM);
+S.wk={g:wg,p:wp,m:wM};
+return S}
+export function updateRouteRibbon3D(t,e){let n=t&&t.ri;if(!n)return;
+let o=(Array.isArray(e)?e:[]).map(t=>Array.isArray(t)?[+t[0],+t[1]]:[+t?.x,+t?.z])
+.filter(t=>isFinite(t[0])&&isFinite(t[1])),rem=18;
+while(o.length>1&&rem>0){let a=o[o.length-1],b=o[o.length-2],
+l=M.hypot(a[0]-b[0],a[1]-b[1]);
+if(l<=rem)o.pop(),rem-=l;else a[0]-=(a[0]-b[0])/l*rem,a[1]-=(a[1]-b[1])/l*rem,rem=0}
+let s=o.length>1?""+o.flat().map(M.round):"";if(s===n.k)return;
+if(n.k=s,o.length<2){n.m.visible=!1;return}
+let pts=o.map(t=>{let e=p(t[0],t[1]);return new Y(t[0],e>8?e+2.4:2.4,t[1])}),
+r=new z(pts,!1,nt,.35);
+let i=H(n.x,L(12,2*(o.length-1))),d=n.p;
+for(let t=0;t<=i;t++){let e=t/i;Tg(r,e);
+let n=q(Q.x,Q.z)||1,o=-Q.z/n,s=Q.x/n,a=t<2||t>i-2?.45:.9,h=6*t;
+d[h]=K.x+o*a,d[h+1]=K.y,d[h+2]=K.z+s*a,
+d[h+3]=K.x-o*a,d[h+4]=K.y,d[h+5]=K.z-s*a}
+G(n.g.attributes.position),n.g.setDrawRange(0,6*i),n.m.visible=!0}
+export function setWeatherDensity(t,e){if(t){t.dense=!1!==e;
+for(let e of t.flora)e.count=e.userData.f*(t.dense?1:.55)|0}}
+export function updateWindAndParticles(t,e,n,o,s,i,a){if(!t)return;
+let c=H(.06,L(0,+e||0)),l=+n||0;
+for(let e of t.ma){let[t,n,o,s,r,i,a]=e.d,c=.34*_(1.55*l+r);
+P(e.g).set(t+4.5*_(l*a+r),n+_(.72*l+r)*i,o+3.5*j(l*a*.8+r)),
+R(e.g).set(.07*_(.62*l+r),-s+.18*_(.21*l+r),.1*_(.9*l+r)),
+R(e.l).z=R(e.r).z=.1+c}
+t.skiffs.forEach((s,i)=>{s.g.visible=t.dense||!i;
+Tg(s.c,(l*.018+s.o)%1);P(s.g).set(K.x,.65,K.z);
+R(s.g).y=M.atan2(Q.x,-Q.z)})
+let cr0=t.cranes
+if(cr0){for(let e=0;e<cr0.n;e++){
+let a=l*(.25+.035*(e%5))+e*2.37,r=56+(e*17)%39
+P(X).set((e<5?-640:-30)+j(a)*r,136+(e*13)%27+.8*_(l*1.9+a),
+(e<5?-290:-960)+_(a)*r)
+R(X).set(-.12*_(l*2.2+a),-a,.22*_(a*2)+.12)
+W(X).setScalar(1.15),Um(X,cr0.m,e)}
+G(cr0.m.instanceMatrix)}
+for(let e of t.streams)e.m.opacity=.22+.04*_(1.4*l+e.p);
+let d=a?.id||a||"";
+for(let e of t.vortices){e.b+=(+(d===e.k)-e.b)*H(1,4.5*c);
+for(let r of e.r){let y=8+(r.y+l*(8+5*e.b))%e.s,
+n=(y-8)/e.s,o=H(1,5*n,4*(1-n)),
+s=.38*r.r*(1+.06*_(2.4*l+r.p))*(.6+.4*o);
+P(X).set(e.x,y,e.z),R(X).set(B/2+(r.i&1?.14:-.14),0,0),W(X).set(s,s,1),
+Um(X,e.vm,r.i)}G(e.vm)}
+let p=t.ri;p.t.opacity=.56+.04*_(3.6*l);
+let m=t.wk;
+if(m){let{mode:e="skiff",yaw:n=0,speed:s=0,x:r=0,y:i=0,z:a=0}=o||{},
+d=M.abs(+s||0),on="skiff"===e&&d>2.5;m.m.visible=on;
+if(on){let h=_(n),g=j(n),y0=.65;
+for(let e=0;e<2;e++){let sd=e?1:-1;
+for(let t=0;t<29;t++){let u=t/28,v=u**.7,dist=u*34,il=sd*(.08+.72*v),
+ol=sd*(.4+1.7*v),b=e*58+2*t;
+for(let q=0;q<2;q++){let lat=q?ol:il,k=(b+q)*3;
+m.p[k]=r-h*dist+g*lat;m.p[k+1]=y0;m.p[k+2]=a+g*dist+h*lat}}}
+G(m.g.attributes.position)}}}

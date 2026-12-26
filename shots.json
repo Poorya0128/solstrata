@@ -1,6 +1,18 @@
 [
-  { "name": "1-horizon-voyage.jpg", "query": "?shot=cover&seed=1" },
-  { "name": "2-world-atlas-route.jpg", "query": "?shot=atlas&seed=1" },
-  { "name": "3-onfoot-landmark-task.jpg", "query": "?shot=onfoot&seed=1" },
-  { "name": "4-thermal-glide-twilight.jpg", "query": "?shot=glide&seed=1" }
+  {
+    "name": "1-horizon-voyage.jpg",
+    "description": "Golden Dawn clear-weather voyage in the Wing-Skiff riding the West Arc Jetstream toward Titan's Sundial at Sleeping Colossus, with the golden 3D route ribbon, sculpted sunlit cloud billows, flush twin-hull V-wake, translucent golden jetstream chevrons, crisp un-blown Crownspire Astrolabe with its warm gold sky pillar, bark-clad Elder Sun-Banyan on the left, redesigned solemn Sleeping Colossus on the right, a soaring Sky-Manta, and an ambient trade skiff."
+  },
+  {
+    "name": "2-world-atlas-route.jpg",
+    "description": "Cloud-Chart Atlas open over a dimmed morning backdrop with #hud-root hidden: 1:1 square world projection with subtle rhumb-line sea texture, upright 8-point compass rose, all nine sky-mesas, de-overlapped labels, checked layer toggles, 180 Sun-Shards, Sleeping Colossus pinned, Fast-Sail enabled, and live route comparison for the Needle Draft jetstream with SAVES 3.3s · NEEDLE DRAFT and a -3.3s chart pill."
+  },
+  {
+    "name": "3-onfoot-landmark-task.jpg",
+    "description": "Explorer on foot at noon at Titan's Sundial with Heliostat Bearing Alignment at 88%, turning the beveled sun-glass mirror while its golden sighting beam sweeps toward un-blown Crownspire Astrolabe; Orin watches beside the dial, redesigned solemn Sleeping Colossus with narrow amber slit-eyes, stepped stone-bronze diadem and seated jaw rises overhead, with smooth sunlit cliffs, wildflowers, and HUD task and alignment readouts visible."
+  },
+  {
+    "name": "4-thermal-glide-twilight.jpg",
+    "description": "Explorer gliding at 1.0x scale in a forward-angled pose on the Sun-Kite at Starlit Twilight in Petal Breeze, high above Broken Span's twin curved foam-streaked waterfalls, soft mist plumes and visible aqua-gold spiral thermal vortex, with twilight-matched mesa cliffs, crisp un-blown Crownspire Astrolabe and refined golden-cyan prism beams, SUN-KITE telemetry and no center toast."
+  }
 ]

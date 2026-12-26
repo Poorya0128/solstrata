@@ -1,37 +1,95 @@
-<!DOCTYPE html>
-<html lang=en >
-<head>
-<meta charset=utf-8 >
-<meta name=viewport content="width=device-width,initial-scale=1" >
-<title>SOLSTRATA&#58; World-Sundial of the Cloud Mesas</title>
-<link rel=icon href="data:,">
-<link rel=stylesheet href=./styles.css >
-<script type=importmap >{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-</head>
-<body >
-<canvas id=game-canvas aria-label=World ></canvas>
-<div id=hud-root >
-<section id=hud-task><div class=row><span>Field Objective</span><span class=shards><svg><use href=#i-shard /></svg><b id=hud-shards>0</b></span></div><h2 id=task-title>Read the Basin Winds</h2><p id=task-detail></p><div class=trk><div id=task-meter-fill class=fil></div></div><span id=task-progress></span></section>
+<!DOCTYPE html><html lang=en>
+<head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>SOLSTRATA: World-Sundial of the Cloud Mesas</title>
+<link rel=icon href=data:,><link rel=stylesheet href=./styles.css>
+<script type=importmap>{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head><body><canvas id=game-canvas aria-label=World></canvas><div id=hud-root>
+<section id=hud-task data-kind=objective><div class=row>
+<span id=task-kicker>Field Objective</span><span class=shards>
+<svg><use href=#i-shard /></svg><b id=hud-shards>0</b></span></div>
+<h2 id=task-title>Read the Basin Winds</h2><p id=task-detail></p>
+<div class=trk><div id=task-meter-fill class=fil></div></div>
+<span id=task-progress></span><button id=btn-cancel-trial hidden>Abandon <kbd>X</kbd></button>
+</section>
 <div id=hud-compass><canvas id=compass-canvas></canvas><span id=compass-heading>000° N</span></div>
-<div id=hud-minimap><canvas id=minimap-canvas></canvas><p id=minimap-caption></p></div>
-<section id=hud-trial hidden><div class=row><span>Sky-Ring Trial</span><span id=trial-timer></span></div><h2 id=trial-name></h2><div class=trk><div id=trial-meter-fill class=fil></div></div><div class=row><span id=trial-rings></span><span id=trial-medal></span></div><button id=btn-cancel-trial>Abandon <kbd>X</kbd></button></section>
-<div id=hud-bottom-bar><span id=hud-mode>WING-SKIFF</span><span class=col><span>Speed</span><b id=hud-speed>0 u/s</b></span><span class="col grow"><span>Gust Boost</span><div class=trk><div id=hud-boost-fill class=fil></div></div></span><span id=hud-boost-label>100%</span><button id=btn-whistle><svg><use href=#i-wind /></svg>Whistle <kbd>F</kbd></button><button id=btn-open-folio data-open-folio=atlas><svg><use href=#i-map /></svg>Folio <kbd>M</kbd></button></div>
-<div id=hud-prompt hidden ><kbd id=hud-prompt-key>E</kbd><span id=hud-prompt-text></span></div>
-<section id=dialogue-panel hidden><div class=row><b id=dialogue-speaker></b><span id=dialogue-role></span></div><p id=dialogue-text></p><div id=dialogue-alignment><div class=row><span>Heliostat Bearing Alignment</span><b id=dialogue-alignment-value>0%</b></div><div class=trk><div id=dialogue-alignment-fill class=fil></div></div></div><button id=btn-dialogue-action><span id=dialogue-action-label>Align Heliostat</span><kbd>E</kbd></button></section>
-<div id=spyglass-overlay hidden><div id=spy-aperture><i></i><i></i><i></i></div><div id=spy-readout><span id=spyglass-target>Open horizon</span><span id=spyglass-distance></span><span id=spyglass-angle></span><span id=spyglass-zoom></span></div><div id=spy-wonder><span id=spyglass-wonder></span><div class=trk><div id=spyglass-wonder-fill class=fil></div></div></div></div>
-<div id=hud-toast role=status><b id=toast-title></b><span id=toast-subtitle></span></div>
-</div>
-<div id=folio-overlay hidden >
-<div id=folio-shell role=dialog aria-modal=true >
-<div id=folio-tabbar role=tablist ><button id=tab-atlas role=tab aria-selected=true><svg><use href=#i-map /></svg>Cloud-Chart <kbd>M</kbd></button><button id=tab-codex role=tab aria-selected=false><svg><use href=#i-book /></svg>Field Codex <kbd>J</kbd></button><button id=tab-workshop role=tab aria-selected=false><svg><use href=#i-gear /></svg>Workshop <kbd>U</kbd></button><button id=tab-settings role=tab aria-selected=false><svg><use href=#i-slide /></svg>Settings</button><span id=tab-spacer></span><span class=folio-shards><svg><use href=#i-shard /></svg><b id=folio-shards>0</b> Sun-Shards</span><button id=btn-folio-close aria-label=Close><svg><use href=#i-x /></svg></button></div>
-<section id=panel-atlas class=fpanel role=tabpanel hidden><div id=atlas-wrap><div id=atlas-chart><canvas id=atlas-canvas width=760 height=590 aria-label=Chart></canvas><div id=atlas-layers></div></div><aside id=atlas-sidebar><div id=atlas-pin><span>Active Pin</span><b id=waypoint-readout>No pin set</b></div><h3>Heliostat Monuments</h3><div id=monument-list></div><h3>Route Comparison</h3><div id=route-compare></div><button id=btn-fastsail disabled>Fast-Sail</button><p id=fastsail-note></p><h3>Sky-Ring Trials</h3><div id=trial-list></div></aside></div></section>
-<section id=panel-codex class=fpanel role=tabpanel hidden><div id=codex-counts></div><div id=codex-grid><div><h3>Nine Mesas</h3><div id=codex-mesas></div><h3>Commissions</h3><div id=codex-commissions></div></div><div><h3>Wind-Bottles</h3><div id=codex-bottles></div></div><div><h3>Scenic Wonders</h3><div id=codex-wonders></div></div></div></section>
-<section id=panel-workshop class=fpanel role=tabpanel hidden><div class=row><h3>Dockside Workshop</h3><span>Purse: <b id=workshop-shards>0</b> Sun-Shards</span></div><div id=workshop-upgrades></div><h3>Sail &amp; Kite Livery</h3><div id=livery-list></div></section>
+<div id=hud-minimap data-open-folio=atlas role=button tabindex=0
+ aria-label="Open Cloud-Chart Atlas"><canvas id=minimap-canvas></canvas>
+<p id=minimap-caption></p></div>
+<div id=hud-bottom-bar>
+<span id=hud-mode>WING-SKIFF</span>
+<span class=col><span id=hud-stat1-label>Speed</span><b id=hud-speed>0 u/s</b></span>
+<span class=col id=hud-alt hidden><span>Alt</span><b id=hud-alt-val>0 m</b></span>
+<span class=col><span id=hud-stat2-label>Wind</span><b id=hud-stat2-val>CALM</b></span>
+<span class="col grow"><span id=hud-meter-label>Gust Boost</span>
+<div class=trk><div id=hud-boost-fill class=fil></div></div></span>
+<span id=hud-boost-label>100%</span>
+<button id=btn-whistle><svg><use href=#i-wind /></svg>Whistle <kbd>F</kbd></button>
+<button id=btn-open-folio data-open-folio=atlas>
+<svg><use href=#i-map /></svg>Folio <kbd>M</kbd></button></div>
+<div id=hud-prompt hidden><kbd id=hud-prompt-key>E</kbd><span id=hud-prompt-text></span></div>
+<section id=dialogue-panel hidden>
+<div class=row><b id=dialogue-speaker></b><span id=dialogue-role></span></div>
+<p id=dialogue-text></p><div id=dialogue-alignment>
+<div class=row><span>Heliostat Bearing Alignment</span><b id=dialogue-alignment-value>0%</b></div>
+<div class=trk><div id=dialogue-alignment-fill class=fil></div></div></div>
+<button id=btn-dialogue-action><span id=dialogue-action-label>Align Heliostat</span>
+<kbd>E</kbd></button></section><div id=spyglass-overlay hidden>
+<div id=spy-aperture><i></i><i></i></div>
+<div id=spy-readout><span id=spyglass-target>Open horizon</span>
+<span id=spyglass-distance></span><span id=spyglass-angle></span>
+<span id=spyglass-zoom></span></div>
+<div id=spy-wonder><span id=spyglass-wonder></span>
+<div class=trk><div id=spyglass-wonder-fill class=fil></div></div></div></div>
+<div id=hud-toast role=status><b id=toast-title></b><span id=toast-subtitle></span></div></div>
+<div id=folio-overlay hidden><div id=folio-shell role=dialog aria-modal=true>
+<div id=folio-tabbar role=tablist><button id=tab-atlas role=tab aria-selected=true>
+<svg><use href=#i-map /></svg>Cloud-Chart <kbd>M</kbd></button>
+<button id=tab-codex role=tab aria-selected=false>
+<svg><use href=#i-book /></svg>Field Codex <kbd>J</kbd></button>
+<button id=tab-workshop role=tab aria-selected=false>
+<svg><use href=#i-gear /></svg>Workshop <kbd>U</kbd></button>
+<button id=tab-settings role=tab aria-selected=false>
+<svg><use href=#i-slide /></svg>Settings</button><span id=tab-spacer></span>
+<span class=folio-shards><svg><use href=#i-shard /></svg><b id=folio-shards>0</b> Sun-Shards</span>
+<button id=btn-folio-close aria-label=Close><svg><use href=#i-x /></svg></button></div>
+<section id=panel-atlas class=fpanel role=tabpanel hidden><div id=atlas-wrap><div id=atlas-chart>
+<canvas id=atlas-canvas width=760 height=590 aria-label=Chart></canvas>
+<div id=atlas-layers></div></div><aside id=atlas-sidebar><div id=atlas-pin><span>Active Pin</span>
+<b id=waypoint-readout>No pin set</b></div><h3>Heliostat Monuments</h3><div id=monument-list></div>
+<h3>Route Comparison</h3><div id=route-compare></div>
+<button id=btn-fastsail disabled>Fast-Sail</button>
+<p id=fastsail-note><h3>Sky-Ring Trials</h3><div id=trial-list></div></aside></div></section>
+<section id=panel-codex class=fpanel role=tabpanel hidden><div id=codex-counts></div>
+<div id=codex-grid><div><h3>Nine Mesas</h3><div id=codex-mesas></div>
+<h3>Commissions</h3><div id=codex-commissions></div></div>
+<div><h3>Wind-Bottles</h3><div id=codex-bottles></div></div>
+<div><h3>Scenic Wonders</h3><div id=codex-wonders></div></div></div></section>
+<section id=panel-workshop class=fpanel role=tabpanel hidden>
+<div class=row><h3>Dockside Workshop</h3>
+<span>Purse: <b id=workshop-shards>0</b> Sun-Shards</span></div><div id=workshop-upgrades></div>
+<h3>Sail & Kite Livery</h3><div id=livery-list></div></section>
 <section id=panel-settings class=fpanel role=tabpanel hidden><div id=settings-grid></div></section>
-</div>
-</div>
-<section id=title-overlay><div id=title-card><span><svg><use href=#i-shard /></svg>Sky Cartographer's Ledger</span><h1 id=title-heading>SOLSTRATA</h1><p class=tag>The World-Sundial of the Cloud Mesas</p><p class=blurb>Nine sky-mesas above a cloud sea. Align six heliostats to wake the golden wind-rivers.</p><dl><div><dt><kbd>WASD</kbd><kbd>Shift</kbd><kbd>Space</kbd></dt><dd>Sail, sprint, jump or boost</dd></div><div><dt><kbd>E</kbd><kbd>F</kbd><kbd>V</kbd></dt><dd>Dock, align, talk; whistle; spyglass</dd></div><div><dt><kbd>M</kbd><kbd>J</kbd><kbd>U</kbd><kbd>Esc</kbd></dt><dd>Chart, Codex, Workshop, pause</dd></div></dl><button id=btn-set-sail><svg><use href=#i-sail /></svg>Set Sail from Quillstead</button></div></section>
-<div id=pause-overlay hidden><div id=pause-card role=dialog aria-modal=true aria-labelledby=pause-heading><span>Voyage Held at Anchor</span><h2 id=pause-heading>Paused</h2><p>Progress stays where you left it.</p><button id=btn-resume>Resume Voyage <kbd>Esc</kbd></button><div><button data-open-folio=atlas>Cloud-Chart</button><button data-open-folio=codex>Codex</button><button data-open-folio=workshop>Workshop</button><button data-open-folio=settings>Settings</button></div><div><button id=btn-mute><svg><use href=#i-sound /></svg><span id=btn-mute-label>Sound On</span></button><button id=btn-reset><svg><use href=#i-reset /></svg>Reset Progress</button></div></div></div>
-<script type=module src=./src/main.js></script>
-</body>
-</html>
+</div></div><section id=title-overlay><div id=title-card>
+<span><svg><use href=#i-shard /></svg>Sky Cartographer's Ledger</span>
+<h1 id=title-heading>SOLSTRATA</h1><p class=tag>The World-Sundial of the Cloud Mesas
+<p class=blurb>Nine sky-mesas above a cloud sea. Align six heliostats to
+wake the golden wind-rivers.<dl><div><dt><kbd>WASD</kbd><kbd>Shift</kbd><kbd>Space</kbd></dt>
+<dd>Sail, sprint, jump/boost; Space in air: Sun-Kite glide</dd></div>
+<div><dt><kbd>S</kbd><kbd>W</kbd><kbd>A</kbd><kbd>D</kbd></dt>
+<dd>[S]/[W]: Dive/Flare; [A/D] at Heliostat: Align mirror</dd></div>
+<div><dt><kbd>E</kbd><kbd>F</kbd><kbd>V</kbd></dt>
+<dd>Dock, align, talk; whistle; spyglass</dd></div>
+<div><dt><kbd>M</kbd><kbd>J</kbd><kbd>U</kbd><kbd>Esc</kbd></dt>
+<dd>Chart, Codex, Workshop, pause</dd></div></dl>
+<button id=btn-set-sail><svg><use href=#i-sail /></svg>Set Sail from Quillstead</button>
+</div></section><div id=pause-overlay hidden><div id=pause-card role=dialog aria-modal=true
+ aria-labelledby=pause-heading><span>Voyage Held at Anchor</span><h2 id=pause-heading>Paused</h2>
+<p>Progress stays where you left it.</p>
+<button id=btn-resume>Resume Voyage <kbd>Esc</kbd></button>
+<div><button data-open-folio=atlas>Cloud-Chart</button><button data-open-folio=codex>Codex</button>
+<button data-open-folio=workshop>Workshop</button>
+<button data-open-folio=settings>Settings</button></div>
+<div><button id=btn-mute><svg><use href=#i-sound /></svg>
+<span id=btn-mute-label>Sound On</span></button>
+<button id=btn-reset><svg><use href=#i-reset /></svg>Reset Progress</button></div>
+</div></div><script type=module src=./src/main.js></script></body></html>

@@ -1,8 +1,42 @@
-const s="#D4693F",e="#DAA348",t="#F6D265",o="#EA7B66";
-export const WORLD_BOUNDS = {minX:-1100,maxX:1100,minZ:-1200,maxZ:1e3};
-export const STEP_DT = 1/60;
-export const PALETTE = {strata:[s,"#EEA56A","#B44B34","#F5D7AA","#DE894D","#C26044"],cliffMist:"#8C6278",grass:["#A2BE68","#789C52","#D2C87E"],wildflowerGold:t,wildflowerCoral:o,saltFlat:"#E8E2CE",rampRoad:"#DCBA8E",cloudLit:"#FFF8F0",cloudShade:"#F0D5D9",cloudDeep:"#BCABC9"};const i=(s,e,t,o,i,a,n,l,r,F,E,A,p,m)=>({label:s,horizon:e,midSky:t,zenith:o,sun:i,sunIntensity:a,hemiSky:n,hemiGround:l,hemiIntensity:r,sunDir:F,fogNear:E,fogFar:A,stars:p,glowBoost:m});
-export const TIME_PRESETS = {morning:i("Golden Dawn","#F7CCA2","#C4CEE0","#5488C4","#FFD8A8",2.7,"#C8E0FF","#E8A87E",1.25,[-.68,.34,-.64],260,2200,0,1),noon:i("Azure Noon","#F0DABF","#9AC2E4","#4483C4","#FFF1D0",2.85,"#D4EAFF","#E0B68A",1.35,[.44,.72,-.53],320,2350,0,1),sunset:i("Coral Sunset","#F09472","#A96E8E","#36467A","#FFA86A",2.35,"#DFACC8","#CC7B64",1.15,[-.82,.13,-.55],230,2e3,.35,1),twilight:i("Starlit Twilight","#F29A74","#7F5B8C","#18224A","#FF9E6A",1.85,"#96A4DE","#9E6670",1.1,[-.8,.08,-.58],220,1950,.85,1.45)};const a=(s,e,t,o)=>({label:s,windMult:e,fogScale:t,cloudSpeed:o});
-export const WEATHER_PRESETS = {clear:a("Clear Sun",1,1,1),petals:a("Petal Breeze",1.18,1.06,1.12),mist:a("Luminous Mist",.9,1.35,.72),gale:a("Starfall Gale",1.45,.92,1.7)};const n=(s,e,t,o)=>({name:s,cost:e,grants:t,desc:o}),l=(s,e,...t)=>({key:s,label:e,tiers:t});
-export const UPGRADE_DEFS = {skiff:l("skiff","Wing-Skiff Rigging",n("Copper Jet-Fins",90,{skiffSpeed:3,jetstreamBonus:2},"+3 u/s cruise · +2 u/s jetstream"),n("Venturi Turbines",170,{boostPower:.25,boostRegen:.4},"+25% boost power · +40% boost regen"),n("Solar-Silk Upwind Sail",280,{skiffSpeed:5,windAlign:.35},"+5 u/s cruise · +35% upwind sail")),kite:l("kite","Sun-Kite Aerodynamics",n("Bamboo Wing-Spars",90,{glideSinkMult:-.18},"18% slower kite sink"),n("Thermal Vents + Mid-Air Flap",170,{canKiteFlap:!0,thermalLiftMult:.2},"Mid-air wing flap · +20% thermal lift"),n("Star-Silk Canopy",280,{glideSpeed:4,glideSinkMult:-.14},"+4 u/s glide speed · 14% slower sink")),instruments:l("instruments","Cartographer Instruments",n("Acoustic Wind-Radar",80,{revealsCollectibles:!0},"Marks vanes & bottles on minimap"),n("Barometric Compass",150,{compassPrecision:1,showsRouteEta:!0},"Compass landmark pips & live ETA"),n("Prism Spyglass Lens",240,{spyglassFov:14,spyglassZoom:1.5},"3.9× long-range spyglass lens"))};const r=(s,e,t,...o)=>({id:s,name:e,cost:t,swatch:o});
-export const LIVERY_DEFS = [r("dawn","Dawn Compass",0,"#F4E7CF",s,e),r("saltglass","Saltglass Azure",60,"#CFE9EC","#286B76","#8BE8FF"),r("blossom","Blossom Lacquer",80,"#F6D7C8",o,t),r("astrolabe","Obsidian Astrolabe",120,"#2B2F3A",e,"#FFE07A")];
+export let s="#D4693F",e="#DAA348",t="#F4CC62",o="#E57A66",WORLD_BOUNDS={minX:-1100,
+maxX:1100,minZ:-1200,maxZ:1e3},
+STEP_DT=1/60,PALETTE={strata:[0xC86B44,0xD99668,0x9E4D36,0xE2C49A,
+0xBD784D,0x8F4938],cliffMist:"#9B7E8E",grass:["#7FA34C","#567538","#C8B268"],
+wildflowerGold:t,wildflowerCoral:o,saltFlat:"#E8E2CE",rampRoad:"#D6BC92",
+cloudLit:"#FFF8EC",cloudShade:"#E2BEB8",cloudDeep:"#73709B"},
+i=(s,e,t,o,i,a,n,l,r,F,E,A,p,m)=>({label:s,horizon:e,midSky:t,zenith:o,
+sun:i,sunIntensity:a,hemiSky:n,hemiGround:l,hemiIntensity:r,sunDir:F,fogNear:E,
+fogFar:A,stars:p,glowBoost:m}),
+TIME_PRESETS={morning:i("Golden Dawn","#F5C193","#8BB6DA","#3568A8",
+"#FFE2AE",3.05,"#B8DCFA","#B87852",.95,[-.42,.34,-.84],380,2600,0,1),
+noon:i("Azure Noon","#E8D8BC","#6FA8DC","#245CA6","#FFF0CE",3.15,"#C2E2FF",
+"#C98C5E",.92,[-.52,.62,.58],360,2500,0,1),
+sunset:i("Coral Sunset","#EE845A","#8E5782","#233064","#FFA05C",2.65,"#D99EC2",
+"#B86652",.95,[-.78,.14,-.61],260,2150,.35,1),
+twilight:i("Starlit Twilight","#E88264","#5B407A","#0F1638","#FF9C66",2.1,
+"#8494D4","#8C5662",.9,[-.76,.09,-.64],300,2250,.92,1.35)},
+a=(s,e,t,o)=>({label:s,windMult:e,fogScale:t,cloudSpeed:o}),
+WEATHER_PRESETS={clear:a("Clear Sun",1,1,1),
+petals:a("Petal Breeze",1.18,1.06,1.12),mist:a("Luminous Mist",.9,1.35,.72),
+gale:a("Starfall Gale",1.45,.92,1.7)},
+n=(s,e,t,o)=>({name:s,cost:e,grants:t,desc:o}),l=(s,e,...t)=>({key:s,label:e,tiers:t}),
+UPGRADE_DEFS={skiff:l("skiff","Wing-Skiff Rigging",
+n("Copper Jet-Fins",90,{skiffSpeed:3,jetstreamBonus:2},"+3 u/s cruise · +2 u/s jetstream"),
+n("Venturi Turbines",170,{boostPower:.25,boostRegen:.4},"+25% boost power · +40% boost regen"),
+n("Solar-Silk Upwind Sail",280,{skiffSpeed:5,windAlign:.35},"+5 u/s cruise · +35% upwind sail")),
+kite:l("kite","Sun-Kite Aerodynamics",
+n("Bamboo Wing-Spars",90,{glideSinkMult:-.18},"18% slower kite sink"),
+n("Thermal Vents + Mid-Air Flap",170,{canKiteFlap:!0,thermalLiftMult:.2},
+"Mid-air wing flap · +20% thermal lift"),
+n("Star-Silk Canopy",280,{glideSpeed:4,glideSinkMult:-.14},
+"+4 u/s glide speed · 14% slower sink")),
+instruments:l("instruments","Cartographer Instruments",
+n("Acoustic Wind-Radar",80,{revealsCollectibles:!0},"Marks vanes & bottles on minimap"),
+n("Barometric Compass",150,{compassPrecision:1,showsRouteEta:!0},
+"Compass landmark pips & live ETA"),
+n("Prism Spyglass Lens",240,{spyglassFov:14},"3.9× long-range spyglass lens"))},
+r=(s,e,t,...o)=>({id:s,name:e,cost:t,swatch:o}),
+LIVERY_DEFS=[r("dawn","Dawn Compass",0,"#F4E7CF",s,e),
+r("saltglass","Saltglass Azure",60,"#CFE9EC","#286B76","#8BE8FF"),
+r("blossom","Blossom Lacquer",80,"#F6D7C8",o,t),
+r("astrolabe","Obsidian Astrolabe",120,"#2B2F3A",e,"#FFE07A")]

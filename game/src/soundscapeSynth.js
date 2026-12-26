@@ -1,2 +1,51 @@
-import{WEATHER_PRESETS as e}from"./gameConfig.js";import{clamp as t}from"./worldTopology.js";const n=Math.floor,a=Math.random,c="undefined";
-export function createSoundscapeSynth(r={}) {function o(e){if(e&&(f=g(e.masterVol,f),p=g(e.ambienceVol,p),y=g(e.sfxVol,y),"boolean"==typeof e.muted&&(T=e.muted)),h)try{const e=h.currentTime;u.gain.setTargetAtTime(T?0:f,e,.03),l.gain.setTargetAtTime(y,e,.03),s.gain.setTargetAtTime(p,e,.03)}catch{}}function i(){try{return!(!w||!h&&!(()=>{const e=typeof window!==c&&(window.AudioContext||window.webkitAudioContext);if(!e)return!1;let t;try{t=new e;const c=t.createDynamicsCompressor();c.threshold.value=-16,c.knee.value=18,c.ratio.value=4,c.attack.value=.006,c.release.value=.22,c.connect(t.destination),u=t.createGain(),u.connect(c),s=t.createGain(),l=t.createGain(),s.connect(u),l.connect(u);const r=t.sampleRate||44100,i=n(.5*r);m=t.createBuffer(1,i,r);const f=m.getChannelData(0);for(let e=0;e<i;e++)f[e]=1.4*a()-.7;d=t.createBiquadFilter(),d.type="bandpass",d.frequency.value=420,d.Q.value=.7;const p=t.createBufferSource();return p.buffer=m,p.loop=!0,p.connect(d).connect(s),p.start(),h=t,o(),!0}catch{try{t?.close?.().catch?.(()=>{})}catch{}return!1}})()||(o(),v(),0))}catch{return!1}}let u,s,l,d,m,f=.75,p=.7,y=.85,T=!1,h=null;const w=!1!==r.gestureUnlock,g=(e,n)=>isFinite(+e)?t(+e,0,1):n,A=(e,t,n=.06)=>{if(e&&h)try{e.cancelScheduledValues(h.currentTime),e.setTargetAtTime(t,h.currentTime,n)}catch{}},v=()=>{h&&/suspended|interrupted/.test(h.state)&&h.resume?.()?.catch?.(()=>{})};return w&&typeof window!==c&&(window.addEventListener?.("pointerdown",i,!0),window.addEventListener?.("keydown",i,!0)),{unlock:i,applySettings:o,updateContinuous(n={},a,r){if(!h)return;const o=e[a]||e.clear,i=r||typeof document!==c&&document.hidden,u=t(Math.abs(+n.speed||0)/48,0,1.4),l=+!!n.inJetstream,m=t((+n.y||0)/180,0,1.5),f=t(+o.windMult||1,.5,2);try{if(A(s.gain,i?0:p*t(.35+.32*u+.22*l+.16*m,0,1.2),.14),i)return;A(d.frequency,340+780*u+430*l+320*m+90*f,.14)}catch{}},playEvent(e){try{if(!h)return!1;v();const t=h.currentTime+.012,n=h.createOscillator(),a=h.createGain(),c=/dock|bottle|board/.test(e);n.type=c?"triangle":"sine",n.frequency.setValueAtTime(c?196:"uiClick"===e?880:660,t),n.frequency.exponentialRampToValueAtTime(c?120:"uiClick"===e?1180:990,t+(c?.18:.1));const r=a.gain;return r.setValueAtTime(1e-4,t),r.exponentialRampToValueAtTime(c?.16:.085,t+.012),r.exponentialRampToValueAtTime(1e-4,t+.24),n.connect(a).connect(l),n.start(t),n.stop(t+.3),n.onended=()=>{try{n.disconnect(),a.disconnect()}catch{}},!0}catch{return!1}}}}
+import{WEATHER_PRESETS as P}from"./gameConfig.js"
+let W=typeof window<"u",R=Math.random,C=(v,a,b)=>v<a?a:v>b?b:v,
+G="createGain",Y="setTargetAtTime",O="setValueAtTime",
+K="exponentialRampToValueAtTime",E="createBufferSource",
+L="createBiquadFilter",F="frequency",
+n=(a,b)=>a.connect(b),B="bandpass",u="sine",T="triangle"
+export let createSoundscapeSynth=(r={})=>{
+let c,M,A,D,o,f,v=.75,b=.7,y=.85,q=0,
+V=(v,d)=>isFinite(+v)?C(+v,0,1):d,
+S=e=>{if(e){v=V(e.masterVol,v);b=V(e.ambienceVol,b);y=V(e.sfxVol,y)
+if(typeof e.muted=="boolean")q=+e.muted}if(c){let t=c.currentTime
+M.gain[Y](q?0:v,t,.03);A.gain[Y](b,t,.03);D.gain[Y](y,t,.03)}}
+let H=(y,a,f,t,d,m)=>{let g=c[G](),e=g.gain,s,k
+e[O](1e-4,t);e[K](m,t+.012);e[K](1e-4,t+d)
+if(y){s=c.createOscillator();s.type=y;n(s,g)}
+else{s=c[E]();s.buffer=o;k=c[L]();k.type=B;k.Q.value=1.4;n(s,k);n(k,g)}
+let p=(y?s:k)[F]
+p[O](a,t);f&&p[K](f,t+d)
+n(g,D);s.start(t);s.stop(t+d+.02)
+s.onended=()=>{try{for(let e of[s,g,k])e?.disconnect()}catch{}}
+return!0}
+let I=()=>{if(c)return!0
+let X=W&&(window.AudioContext||window.webkitAudioContext);if(!X)return!1
+let t;try{t=new X;M=t[G]();n(M,t.destination);A=t[G]()
+D=t[G]();n(A,M);n(D,M);o=t.createBuffer(1,22050,44100)
+let a=o.getChannelData(0),i=22050;for(;i--;)a[i]=1.4*R()-.7
+for(i=512;i--;)a[i]=a[i]*i/512+a[21538+i]*(1-i/512)
+f=t[L]();f.type=B;f[F].value=420;f.Q.value=.7
+let s=t[E]();s.buffer=o;s.loop=!0;n(s,f);n(f,A);s.start()
+c=t;S(r);return!0}catch{try{t?.close?.()}catch{}return!1}}
+if(r.gestureUnlock!==!1&&W)for(let k of["pointerdown","keydown"])
+window.addEventListener?.(k,I,!0)
+return{unlock:I,applySettings:S,updateContinuous(u={},w,h){
+if(!c)return;let p=P[w]||P.clear,d=h||document.hidden,
+a=C(Math.abs(+u.speed||0)/48,0,1.4),j=+!!u.inJetstream,
+l=C((+u.y||0)/180,0,1.5),m=C(+p.windMult||1,.5,2)
+try{let t=c.currentTime
+A.gain[Y](d?0:b*C(.35+.32*a+.22*j+.16*l,0,1.2),t,.14)
+if(!d)f[F][Y](340+780*a+430*j+320*l+90*m,t,.14)}catch{}},
+playEvent(e){try{if(!c)return!1
+c.resume?.()?.catch?.(()=>{});let t=c.currentTime+.012
+if(e=="step")return H(0,950,0,t,.045,.055)
+if(/^(boost|glideOpen|kiteFlap)$/.test(e))return H(0,320,1100,t,.28,.11)
+if(e=="dock"||e=="board")return H(T,185,92,t,.16,.14)
+if(/^(vane|bottle|ringPass|wonderCatalog|upgradeBuy)$/.test(e)){
+let h=e=="ringPass"||e=="upgradeBuy"?880:739.9
+H(u,587.3,0,t,.26,.08);return H(u,h,0,t+.085,.26,.08)}
+if(e=="surveyLock"||e=="finaleAurora"){[293.7,440,587.3,659.3]
+.forEach((h,i)=>H(i&1?u:T,h,0,t+i*.045,.85,.09));return!0}
+if(e=="uiClick")return H(u,740,920,t,.055,.05)
+return!1}catch{return!1}}}}
